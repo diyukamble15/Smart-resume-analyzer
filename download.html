@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Resume - Smart Resume Analyzer</title>
+
+    <!-- jsPDF must load FIRST before any other script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Your CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">📄 ResumeAnalyzer</div>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="howitworks.html">How It Works</a></li>
+            <li><a href="build.html">Build Resume</a></li>
+            <li><a href="analyze.html">Analyze</a></li>
+            <li><a href="download.html" class="active">Download</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleNav()">☰</div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+        <h1>Preview &amp; Download</h1>
+        <p>Preview your resume and download it as a professional A4 PDF file</p>
+    </div>
+
+    <div class="section-wrap">
+
+        <!-- TEMPLATE CHOOSER CARD -->
+        <div class="a-card" style="margin-bottom:20px;">
+            <div class="a-card-title">Choose a Template Style</div>
+            <div class="tpl-row">
+
+                <!-- Classic Template -->
+                <div class="tpl-box active" id="tpl-classic" onclick="setTpl('classic')">
+                    <div class="tpl-thumb">
+                        <div class="tpl-bar"
+                            style="background:#1a1a2e;height:20px;border-radius:3px;margin-bottom:5px;"></div>
+                        <div class="tpl-lines">
+                            <div class="tl long"></div>
+                            <div class="tl med"></div>
+                            <div class="tl short"></div>
+                        </div>
+                    </div>
+                    <p>Classic</p>
+                </div>
+
+                <!-- Blue Template -->
+                <div class="tpl-box" id="tpl-blue" onclick="setTpl('blue')">
+                    <div class="tpl-thumb">
+                        <div class="tpl-bar"
+                            style="background:#1e40af;height:24px;border-radius:3px;margin-bottom:5px;"></div>
+                        <div class="tpl-lines">
+                            <div class="tl long" style="background:#1e40af;"></div>
+                            <div class="tl med"></div>
+                            <div class="tl short"></div>
+                        </div>
+                    </div>
+                    <p>Blue</p>
+                </div>
+
+                <!-- Green Template -->
+                <div class="tpl-box" id="tpl-green" onclick="setTpl('green')">
+                    <div class="tpl-thumb">
+                        <div class="tpl-bar"
+                            style="background:#065f46;height:24px;border-radius:3px;margin-bottom:5px;"></div>
+                        <div class="tpl-lines">
+                            <div class="tl long" style="background:#065f46;"></div>
+                            <div class="tl med"></div>
+                            <div class="tl short"></div>
+                        </div>
+                    </div>
+                    <p>Green</p>
+                </div>
+
+                <!-- Minimal Template -->
+                <div class="tpl-box" id="tpl-minimal" onclick="setTpl('minimal')">
+                    <div class="tpl-thumb" style="padding:4px;">
+                        <div style="border-bottom:2px solid #111;padding-bottom:5px;margin-bottom:5px;">
+                            <div class="tl long" style="background:#111;"></div>
+                        </div>
+                        <div class="tpl-lines">
+                            <div class="tl med" style="background:#555;"></div>
+                            <div class="tl short" style="background:#999;"></div>
+                        </div>
+                    </div>
+                    <p>Minimal</p>
+                </div>
+                <!-- <div class="tpl-box" id="tpl-professional" onclick="setTpl('professional')">
+                    <div class="tpl-thumb" style="padding:4px;">
+                        <div style="border-bottom:2px solid #38b9c0;padding-bottom:5px;margin-bottom:5px;">
+                            <div class="tl long" style="background:#111;"></div>
+                        </div>
+                        <div class="tpl-lines">
+                            <div class="tl med" style="background:#874b4b;"></div>
+                            <div class="tl short" style="background:#38b9c0;"></div>
+                        </div>
+                    </div>
+                    <p>Professional</p>
+                </div> -->
+
+            </div>
+        </div>
+
+        <!-- RESUME PREVIEW BOX -->
+        <div class="preview-outer">
+            <div class="preview-bar">
+                <span>📄 Resume Preview — A4 Format</span>
+                <button class="btn btn-primary" onclick="downloadPDF()">📥 Download PDF</button>
+            </div>
+
+            <!-- White resume paper — this shows the formatted resume -->
+            <div class="resume-paper" id="resumePaper">
+                <p style="color:#999;text-align:center;padding:60px 0;">Loading your resume preview...</p>
+            </div>
+        </div>
+
+        <!-- DOWNLOAD BUTTONS -->
+        <div class="form-actions">
+            <button class="btn btn-primary" onclick="downloadPDF()">📥 Download PDF Resume</button>
+            <a href="build.html" class="btn btn-outline">✍️ Edit Resume</a>
+            <a href="analyze.html" class="btn btn-gray">📊 View Analysis</a>
+        </div>
+
+        <p style="text-align:center;color:#777;font-size:13px;margin-top:16px;">
+            💡 PDF saves as <strong style="color:#a78bfa;">YourName_Resume.pdf</strong> in your Downloads folder.
+        </p>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>Smart Resume Analyzer &nbsp;|&nbsp; Final Year Project &nbsp;|&nbsp; BCS Sem VI &nbsp;|&nbsp; SPPU 2025-2026</p>
+        <p class="footer-sub">Made with ❤️ by Computer Science Students</p>
+    </footer>
+
+    <!-- Your JS file -->
+    <script src="script.js"></script>
+
+    <!-- Download page specific JS only -->
+    <script>
+
+        /* Current selected template — default is classic */
+        var currentTpl = 'classic';
+
+        /* Switch template */
+        function setTpl(name) {
+            currentTpl = name;
+            var boxes = document.querySelectorAll('.tpl-box');
+            for (var i = 0; i < boxes.length; i++) {
+                boxes[i].classList.remove('active');
+            }
+            document.getElementById('tpl-' + name).classList.add('active');
+            buildPreview();
+        }
+
+    </script>
+
+</body>
+
+</html>

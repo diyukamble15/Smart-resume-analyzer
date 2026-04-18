@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Resume - Smart Resume Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">📄 ResumeAnalyzer</div>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="howitworks.html">How It Works</a></li>
+            <li><a href="build.html" class="active">Build Resume</a></li>
+            <li><a href="analyze.html">Analyze</a></li>
+            <li><a href="download.html">Download</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleNav()">☰</div>
+    </nav>
+
+    <div class="page-header">
+        <h1>Build Your Resume</h1>
+        <p>Fill all sections carefully — the more complete, the better your score</p>
+    </div>
+
+    <div class="section-wrap">
+
+        <!-- PERSONAL INFO -->
+        <div class="form-card">
+            <div class="form-card-head"><span>👤</span>
+                <h2>Personal Information</h2>
+            </div>
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" placeholder="e.g. Divya Kamble">
+                </div>
+                <div class="form-field">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" placeholder="divyakamble@gmail.com">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" placeholder="+91 9X XXXX XXXX">
+                </div>
+                <div class="form-field">
+                    <label for="location">City / Location</label>
+                    <input type="text" id="location" placeholder="Shirwal, Maharashtra">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-field full">
+                    <label for="links">LinkedIn / GitHub / Portfolio Links</label>
+                    <input type="text" id="links" placeholder="linkedin.com/in/divyakamble  |  github.com/divyakamble">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-field full">
+                    <label for="objective">Career Objective *</label>
+                    <textarea id="objective" rows="4"
+                        placeholder="Write 2-3 sentences about your career goal. Example: I am a passionate Computer Science graduate seeking an entry-level software developer role where I can apply my knowledge of Java and web development to build efficient applications."></textarea>
+                    <span class="hint" id="objHint">0 characters — write at least 100</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- EDUCATION -->
+        <div class="form-card">
+            <div class="form-card-head"><span>🎓</span>
+                <h2>Education</h2>
+            </div>
+            <div class="form-row">
+                <div class="form-field full">
+                    <label for="degree">Degree & Branch *</label>
+                    <input type="text" id="degree"
+                        placeholder="Bachelor of Computer Science (B.Sc. CS) / B.E. Computer Engineering">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="college">College Name *</label>
+                    <input type="text" id="college" placeholder="Anantrao Thopate College of , Bhor (Pune)">
+                </div>
+                <div class="form-field">
+                    <label for="university">University</label>
+                    <input type="text" id="university" placeholder="Savitribai Phule Pune University (SPPU)">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="year">Year of Passing *</label>
+                    <input type="text" id="year" placeholder="2026">
+                </div>
+                <div class="form-field">
+                    <label for="cgpa">CGPA / Percentage *</label>
+                    <input type="text" id="cgpa" placeholder="8.5 CGPA  or  82%">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="hsc">12th (HSC) Details</label>
+                    <input type="text" id="hsc" placeholder="75% — XYZ Junior College, 2022">
+                </div>
+                <div class="form-field">
+                    <label for="ssc">10th (SSC) Details</label>
+                    <input type="text" id="ssc" placeholder="85% — ABC High School, 2020">
+                </div>
+            </div>
+        </div>
+
+        <!-- SKILLS -->
+        <div class="form-card">
+            <div class="form-card-head"><span>💻</span>
+                <h2>Technical Skills</h2>
+            </div>
+            <p class="form-note">Type a skill and press <strong>Enter</strong> or <strong>comma</strong> to add it.
+                Press <strong>Backspace</strong> to remove last tag.</p>
+            <div class="tags-box" id="tagsBox" onclick="document.getElementById('tagInput').focus()">
+                <input type="text" id="tagInput" placeholder="Type skill and press Enter...">
+            </div>
+            <p class="form-note" style="margin-top:14px;">Quick Add — click to add common skills:</p>
+            <div class="quick-row">
+                <button class="qbtn" onclick="addTag('Java')">Java</button>
+                <button class="qbtn" onclick="addTag('Python')">Python</button>
+                <button class="qbtn" onclick="addTag('HTML')">HTML</button>
+                <button class="qbtn" onclick="addTag('CSS')">CSS</button>
+                <button class="qbtn" onclick="addTag('JavaScript')">JavaScript</button>
+                <button class="qbtn" onclick="addTag('SQL')">SQL</button>
+                <button class="qbtn" onclick="addTag('MySQL')">MySQL</button>
+                <button class="qbtn" onclick="addTag('Git')">Git</button>
+                <button class="qbtn" onclick="addTag('GitHub')">GitHub</button>
+                <button class="qbtn" onclick="addTag('C++')">C++</button>
+                <button class="qbtn" onclick="addTag('MongoDB')">MongoDB</button>
+                <button class="qbtn" onclick="addTag('React')">React</button>
+                <button class="qbtn" onclick="addTag('Spring Boot')">Spring Boot</button>
+                <button class="qbtn" onclick="addTag('Node.js')">Node.js</button>
+                <button class="qbtn" onclick="addTag('Linux')">Linux</button>
+                <button class="qbtn" onclick="addTag('Android')">Android</button>
+                <button class="qbtn" onclick="addTag('JDBC')">JDBC</button>
+                <button class="qbtn" onclick="addTag('PHP')">PHP</button>
+                <button class="qbtn" onclick="addTag('Tally')">Tally</button>
+            </div>
+            <div class="form-row" style="margin-top:16px;">
+                <div class="form-field">
+                    <label for="softskills">Soft Skills</label>
+                    <input type="text" id="softskills" placeholder="Teamwork, Communication, Leadership">
+                </div>
+                <div class="form-field">
+                    <label for="languages">Languages Known</label>
+                    <input type="text" id="languages" placeholder="English, Hindi, Marathi, Germany, French, etc.">
+                </div>
+            </div>
+        </div>
+
+        <!-- PROJECTS -->
+        <div class="form-card">
+            <div class="form-card-head"><span>🚀</span>
+                <h2>Projects</h2>
+            </div>
+            <p class="sub-label">Project 1 *</p>
+            <div class="form-row">
+                <div class="form-field full">
+                    <label for="p1title">Project Title *</label>
+                    <input type="text" id="p1title" placeholder="e.g. Smart Resume Analyzer">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="p1tech">Technologies Used</label>
+                    <input type="text" id="p1tech" placeholder="HTML, CSS, JavaScript, jsPDF,python, java, etc.">
+                </div>
+                <div class="form-field">
+                    <label for="p1dur">Duration</label>
+                    <input type="text" id="p1dur" placeholder="Jan 2025 – Mar 2025">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-field full">
+                    <label for="p1desc">Project Description *</label>
+                    <textarea id="p1desc" rows="4"
+                        placeholder="Describe what the project does, problem it solves, technologies used, and your role."></textarea>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-field full">
+                    <label for="p1link">GitHub / Live Link </label>
+                    <input type="text" id="p1link"  placeholder="https://github.com/yourname/project">
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <p class="sub-label">Project 2 (Optional)</p>
+            <div class="form-row">
+                <div class="form-field full">
+                    <label for="p2title">Project Title</label>
+                    <input type="text" id="p2title" placeholder="e.g. Online Voting System">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="p2tech">Technologies Used</label>
+                    <input type="text" id="p2tech" placeholder="Java, MySQL, JDBC">
+                </div>
+                <div class="form-field">
+                    <label for="p2dur">Duration</label>
+                    <input type="text" id="p2dur" placeholder="Aug 2024 – Nov 2024">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-field full">
+                    <label for="p2desc">Project Description</label>
+                    <textarea id="p2desc" rows="4" placeholder="Describe your second project here..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- EXPERIENCE -->
+        <div class="form-card">
+            <div class="form-card-head"><span>💼</span>
+                <h2>Internship / Work Experience</h2>
+            </div>
+            <p class="form-note">Even a short college internship counts. Leave blank if none.</p>
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="expRole">Job Role / Designation</label>
+                    <input type="text" id="expRole" placeholder="e.g. Web Developer Intern">
+                </div>
+                <div class="form-field">
+                    <label for="expCompany">Company Name</label>
+                    <input type="text" id="expCompany" placeholder="e.g. XYZ Technologies Pvt. Ltd.">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-field">
+                    <label for="expDur">Duration</label>
+                    <input type="text" id="expDur" placeholder="June 2024 – August 2024 (3 months)">
+                </div>
+                <div class="form-field">
+                    <label for="expLoc">Location</label>
+                    <input type="text" id="expLoc" placeholder="Pune, Maharashtra / Remote">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-field full">
+                    <label for="expDesc">Responsibilities & Achievements</label>
+                    <textarea id="expDesc" rows="4"
+                        placeholder="Describe what you did during the internship — tasks, technologies used, what you learned."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- CERTIFICATIONS -->
+        <div class="form-card">
+            <div class="form-card-head"><span>🏆</span>
+                <h2>Certifications & Achievements</h2>
+            </div>
+            <div class="form-row">
+                <div class="form-field full">
+                    <label for="certs">Certifications (one per line)</label>
+                    <textarea id="certs" rows="4"
+                        placeholder="Java Programming — Coursera (2024)&#10;Python for Everybody — Coursera (2023)&#10;Web Development Bootcamp — Udemy (2024)&#10;NPTEL — Data Structures (2023)"></textarea>
+                    <span class="hint">Add each certification on a new line</span>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-field full">
+                    <label for="achievements">Achievements & Awards</label>
+                    <textarea id="achievements" rows="3"
+                        placeholder="1st Prize in College Anantrao Thopate 2024&#10;Class Representative — TY BCS 2024-25"></textarea>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-field full">
+                    <label for="extra">Extra-Curricular Activities</label>
+                    <textarea id="extra" rows="3"
+                        placeholder="Member of Coding Club&#10;Participated in National Coding Competition&#10;Organized Technical Fest in college"></textarea>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-field full">
+                    <label for="declaration">Declaration</label>
+                    <textarea id="declaration" rows="2"
+                        placeholder="I hereby declare that all the information provided above is true and correct to the best of my knowledge."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="form-actions">
+            <button class="btn btn-primary" onclick="saveAndAnalyze()">📊 Save & Analyze Resume</button>
+            <button class="btn btn-gray" onclick="saveData()">💾 Save Data</button>
+            <button class="btn btn-danger" onclick="clearData()">🗑️ Clear All</button>
+        </div>
+        <p id="saveMsg" class="save-msg">✅ Data saved successfully!</p>
+
+    </div>
+
+    <footer class="footer">
+        <p>Smart Resume Analyzer &nbsp;|&nbsp; Final Year Project &nbsp;|&nbsp; BCS Sem VI &nbsp;|&nbsp; SPPU 2025-2026</p>
+        <p class="footer-sub">Made with ❤️ by Computer Science Students</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How It Works - Smart Resume Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">📄 ResumeAnalyzer</div>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="howitworks.html" class="active">How It Works</a></li>
+            <li><a href="build.html">Build Resume</a></li>
+            <li><a href="analyze.html">Analyze</a></li>
+            <li><a href="download.html">Download</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleNav()">☰</div>
+    </nav>
+
+    <div class="page-header">
+        <h1>How It Works</h1>
+        <p>A simple step-by-step guide to using Smart Resume Analyzer</p>
+    </div>
+
+    <div class="section-wrap">
+
+        <!-- STEP 1 -->
+        <div class="hiw-step">
+            <div class="hiw-left">
+                <div class="hiw-label">Step 1</div>
+                <div class="hiw-line"></div>
+            </div>
+            <div class="hiw-right">
+                <div class="hiw-ico">✍️</div>
+                <h3>Fill the Resume Builder Form</h3>
+                <p>Go to the <strong>Build Resume</strong> page and fill in all 6 sections carefully:</p>
+                <ul class="hiw-list">
+                    <li>Personal Information — Name, Email, Phone, Location, Links</li>
+                    <li>Career Objective — Write 2 to 3 sentences about your goal</li>
+                    <li>Education — Degree, College, University, Year, CGPA</li>
+                    <li>Technical Skills — Add skills using the tag input (press Enter)</li>
+                    <li>Projects — Describe what you built and what technology you used</li>
+                    <li>Internship, Certifications, and Achievements</li>
+                </ul>
+                <a href="build.html" class="btn btn-primary">Go to Builder →</a>
+            </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="hiw-step">
+            <div class="hiw-left">
+                <div class="hiw-label">Step 2</div>
+                <div class="hiw-line"></div>
+            </div>
+            <div class="hiw-right">
+                <div class="hiw-ico">📊</div>
+                <h3>Analyze Your Resume</h3>
+                <p>Click <strong>Save & Analyze</strong> on the Build page. The system will:</p>
+                <ul class="hiw-list">
+                    <li>Calculate a score from 0 to 100 based on completeness</li>
+                    <li>Score each section separately with an animated progress bar</li>
+                    <li>Check for 25 recruiter keywords like Java, Python, Git, SQL</li>
+                    <li>Give a final grade — A+, A, B+, B, or C</li>
+                    <li>Show detailed suggestions on what is good and what needs fixing</li>
+                </ul>
+                <a href="analyze.html" class="btn btn-primary">Go to Analyze →</a>
+            </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="hiw-step">
+            <div class="hiw-left">
+                <div class="hiw-label">Step 3</div>
+            </div>
+            <div class="hiw-right">
+                <div class="hiw-ico">📥</div>
+                <h3>Download Your PDF Resume</h3>
+                <p>Go to the <strong>Download</strong> page to:</p>
+                <ul class="hiw-list">
+                    <li>Preview your formatted resume exactly as it will look in PDF</li>
+                    <li>Choose from 3 template styles — Classic, Modern, or Minimal</li>
+                    <li>Click Download PDF — file saves with your name automatically</li>
+                    <li>Send to companies, upload to Naukri, LinkedIn, or print it</li>
+                </ul>
+                <a href="download.html" class="btn btn-primary">Go to Download →</a>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- SCORING TABLE -->
+        <h2 class="sec-title">How Scoring Works</h2>
+        <p class="sec-sub">Each section carries a different weight — total is 100 points</p>
+        <div class="table-wrap">
+            <table class="score-table">
+                <thead>
+                    <tr>
+                        <th>Resume Section</th>
+                        <th>Max Points</th>
+                        <th>How to Get Full Marks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Personal Information</td>
+                        <td><span class="pts">15</span></td>
+                        <td>Fill Name, Email, Phone and Location</td>
+                    </tr>
+                    <tr>
+                        <td>Career Objective</td>
+                        <td><span class="pts">15</span></td>
+                        <td>Write at least 2 to 3 detailed sentences</td>
+                    </tr>
+                    <tr>
+                        <td>Education</td>
+                        <td><span class="pts">20</span></td>
+                        <td>Degree, College, University, Year, CGPA all filled</td>
+                    </tr>
+                    <tr>
+                        <td>Technical Skills</td>
+                        <td><span class="pts">20</span></td>
+                        <td>Add 8 or more relevant technical skills</td>
+                    </tr>
+                    <tr>
+                        <td>Projects</td>
+                        <td><span class="pts">15</span></td>
+                        <td>Add at least 1 project with a proper description</td>
+                    </tr>
+                    <tr>
+                        <td>Experience / Internship</td>
+                        <td><span class="pts">10</span></td>
+                        <td>Add role, company, and your responsibilities</td>
+                    </tr>
+                    <tr>
+                        <td>Certifications</td>
+                        <td><span class="pts">5</span></td>
+                        <td>Add at least 1 certification or achievement</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td><strong>Total</strong></td>
+                        <td><span class="pts">100</span></td>
+                        <td>Complete all sections for maximum score</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- GRADE BOXES -->
+        <div class="grade-row">
+            <div class="grade-box" style="border-color:#22c55e;">
+                <div class="grade-letter" style="color:#22c55e;">A+</div>
+                <div class="grade-range">85–100</div>
+                <div class="grade-name">Excellent</div>
+            </div>
+            <div class="grade-box" style="border-color:#4ade80;">
+                <div class="grade-letter" style="color:#4ade80;">A</div>
+                <div class="grade-range">70–84</div>
+                <div class="grade-name">Very Good</div>
+            </div>
+            <div class="grade-box" style="border-color:#facc15;">
+                <div class="grade-letter" style="color:#facc15;">B+</div>
+                <div class="grade-range">55–69</div>
+                <div class="grade-name">Good</div>
+            </div>
+            <div class="grade-box" style="border-color:#fb923c;">
+                <div class="grade-letter" style="color:#fb923c;">B</div>
+                <div class="grade-range">40–54</div>
+                <div class="grade-name">Average</div>
+            </div>
+            <div class="grade-box" style="border-color:#f87171;">
+                <div class="grade-letter" style="color:#f87171;">C</div>
+                <div class="grade-range">0–39</div>
+                <div class="grade-name">Needs Work</div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- TIPS -->
+        <h2 class="sec-title">💡 Quick Tips for a Better Resume</h2>
+        <div class="tips-grid">
+            <div class="tip-card">✅ Always write a clear career objective — minimum 3 sentences</div>
+            <div class="tip-card">✅ Add at least 6 to 8 technical skills relevant to your field</div>
+            <div class="tip-card">✅ Describe your projects clearly — what you built, why, and how</div>
+            <div class="tip-card">✅ Even small internships count — add them as experience</div>
+            <div class="tip-card">✅ List certifications from Coursera, NPTEL, Udemy, or Google</div>
+            <div class="tip-card">✅ Use keywords like Java, Python, SQL, Git, REST API in resume</div>
+        </div>
+
+    </div>
+
+    <footer class="footer">
+        <p>Smart Resume Analyzer &nbsp;|&nbsp; Final Year Project &nbsp;|&nbsp; BCS Sem VI &nbsp;|&nbsp; SPPU 2025-2026</p>
+        <p class="footer-sub">Made with ❤️ by Computer Science Students</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

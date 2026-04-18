@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyze - Smart Resume Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">📄 ResumeAnalyzer</div>
+        <ul class="nav-links" id="navMenu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="howitworks.html">How It Works</a></li>
+            <li><a href="build.html">Build Resume</a></li>
+            <li><a href="analyze.html" class="active">Analyze</a></li>
+            <li><a href="download.html">Download</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleNav()">☰</div>
+    </nav>
+
+    <div class="page-header">
+        <h1>Resume Analysis</h1>
+        <p>Your resume score, keyword match, section scores, and suggestions</p>
+    </div>
+
+    <div class="section-wrap">
+
+        <!-- NO DATA WARNING -->
+        <div class="no-data-box" id="noDataBox">
+            <div style="font-size:56px;margin-bottom:16px;">⚠️</div>
+            <h2>No Resume Data Found</h2>
+            <p>Please go to the Build Resume page first and fill in your details.</p>
+            <a href="build.html" class="btn btn-primary" style="margin-top:20px;">✍️ Go to Builder</a>
+        </div>
+
+        <!-- ANALYSIS CONTENT -->
+        <div id="analysisBox">
+
+            <!-- SCORE CARD -->
+            <div class="a-card">
+                <div class="a-card-title">📊 Your Resume Score</div>
+                <div class="score-layout">
+                    <div class="ring-wrap">
+                        <svg class="ring-svg" viewBox="0 0 140 140">
+                            <defs>
+                                <linearGradient id="rgrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#7c5cfc" />
+                                    <stop offset="100%" stop-color="#00d4ff" />
+                                </linearGradient>
+                            </defs>
+                            <circle class="ring-track" cx="70" cy="70" r="58" />
+                            <circle class="ring-bar" id="ringBar" cx="70" cy="70" r="58" />
+                        </svg>
+                        <div class="ring-center">
+                            <div class="ring-num" id="ringNum">0</div>
+                            <div class="ring-of">/ 100</div>
+                        </div>
+                    </div>
+                    <div class="score-info">
+                        <div class="info-grid">
+                            <div class="info-tile">
+                                <div class="i-lbl">Grade</div>
+                                <div class="i-val" id="gradeEl">—</div>
+                            </div>
+                            <div class="info-tile">
+                                <div class="i-lbl">Strength</div>
+                                <div class="i-val" id="strengthEl">—</div>
+                            </div>
+                            <div class="info-tile">
+                                <div class="i-lbl">Skills Added</div>
+                                <div class="i-val" id="skillsEl">—</div>
+                            </div>
+                            <div class="info-tile">
+                                <div class="i-lbl">Sections Done</div>
+                                <div class="i-val" id="doneEl">—</div>
+                            </div>
+                        </div>
+                        <div class="btn-row" style="margin-top:18px;">
+                            <a href="build.html" class="btn btn-outline">✍️ Edit Resume</a>
+                            <a href="download.html" class="btn btn-primary">📥 Download PDF</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION SCORES -->
+            <div class="a-card">
+                <div class="a-card-title">📋 Section-wise Score</div>
+                <div class="prog-wrap" id="progWrap"></div>
+            </div>
+
+            <!-- KEYWORDS -->
+            <div class="a-card">
+                <div class="a-card-title">🔑 Keyword Match</div>
+                <p class="form-note" style="margin-bottom:14px;">Keywords found ✅ are good. Missing ❌ ones should be
+                    added if relevant to your field.</p>
+                <p class="kw-label found-lbl">FOUND IN YOUR RESUME</p>
+                <div class="chip-row" id="foundChips"></div>
+                <p class="kw-label miss-lbl" style="margin-top:16px;">NOT FOUND — CONSIDER ADDING</p>
+                <div class="chip-row" id="missChips"></div>
+            </div>
+
+            <!-- SUGGESTIONS -->
+            <div class="a-card">
+                <div class="a-card-title">💡 Suggestions & Feedback</div>
+                <div class="sugg-wrap" id="suggWrap"></div>
+            </div>
+
+            <!-- NEXT STEPS -->
+            <div class="a-card">
+                <div class="a-card-title">📌 What To Do Next</div>
+                <div class="ns-grid">
+                    <div class="ns-box">
+                        <div class="ns-num">1️⃣</div>
+                        <div>Read the suggestions above and go back to <a href="build.html" class="link">Build
+                                Resume</a> to fix them</div>
+                    </div>
+                    <div class="ns-box">
+                        <div class="ns-num">2️⃣</div>
+                        <div>Try to get your score above 80 for an excellent resume</div>
+                    </div>
+                    <div class="ns-box">
+                        <div class="ns-num">3️⃣</div>
+                        <div>Add the missing keywords that match your target job role</div>
+                    </div>
+                    <div class="ns-box">
+                        <div class="ns-num">4️⃣</div>
+                        <div>Once satisfied go to <a href="download.html" class="link">Download</a> to get your PDF
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Smart Resume Analyzer &nbsp;|&nbsp; Final Year Project &nbsp;|&nbsp; BCS Sem VI &nbsp;|&nbsp; SPPU 2025-2026</p>
+        <p class="footer-sub">Made with ❤️ by Computer Science Students</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        window.onload = function () { runAnalysis(); };
+    </script>
+</body>
+
+</html>
